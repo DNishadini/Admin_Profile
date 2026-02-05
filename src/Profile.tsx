@@ -1,87 +1,135 @@
-import React from "react";
+import {
+  Pencil,
+  MapPin,
+  Shield,
+  User,
+  Mail,
+  Phone,
+  Calendar,
+} from "lucide-react";
 
-const Profile = () => {
+export default function ProfilePage() {
   return (
-    <div className="container mx-auto p-6">
-      {/* Profile Card */}
-      <div className="bg-white shadow-xl rounded-lg p-6 max-w-4xl mx-auto">
-        {/* Profile Header */}
-        <div className="flex justify-center mb-6">
+    <div className="min-h-screen bg-gray-50 px-6 py-8">
+      {/* Title */}
+      <h1 className="text-3xl font-bold text-gray-800 mb-8">My Profile</h1>
+
+      {/* Header */}
+      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-8">
+        <div className="flex items-center gap-5">
           <img
-            src="https://randomuser.me/api/portraits/men/1.jpg" // Replace with your profile image
-            alt="Profile"
-            className="rounded-full w-32 h-32"
+            src="https://i.pravatar.cc/150?img=3"
+            className="w-24 h-24 rounded-full object-cover ring-4 ring-orange-100"
+            alt="profile"
           />
+
+          <div>
+            <h2 className="text-xl font-semibold text-gray-800">
+              Natashia Khaleira
+            </h2>
+
+            <p className="flex items-center gap-2 text-sm text-gray-500 mt-1">
+              <Shield size={14} /> Admin
+            </p>
+
+            <p className="flex items-center gap-2 text-sm text-gray-400 mt-1">
+              <MapPin size={14} /> Leeds, United Kingdom
+            </p>
+          </div>
         </div>
 
-        {/* Profile Name and Info */}
-        <div className="text-center">
-          <h2 className="text-3xl font-semibold text-gray-800">
-            Natashia Khaleira
-          </h2>
-          <p className="text-gray-600 text-lg">Admin</p>
-          <p className="text-gray-500">Leeds, United Kingdom</p>
-        </div>
+        <button className="flex items-center gap-2 bg-orange-500 text-white px-5 py-2.5 rounded-lg hover:bg-orange-600 transition">
+          <Pencil size={16} />
+          Edit Profile
+        </button>
+      </div>
 
-        {/* Personal Information */}
-        <div className="mt-8">
-          <h3 className="text-xl font-semibold text-gray-800">
+      {/* Personal Info */}
+      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-8">
+        <div className="flex justify-between items-center mb-6">
+          <h3 className="text-lg font-semibold text-gray-800">
             Personal Information
           </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-            <div className="flex justify-between">
-              <span className="text-gray-500">First Name:</span>
-              <span className="text-gray-800">Natashia</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-gray-500">Last Name:</span>
-              <span className="text-gray-800">Khaleira</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-gray-500">Email:</span>
-              <span className="text-gray-800">info@binary-fusion.com</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-gray-500">Phone Number:</span>
-              <span className="text-gray-800">(+62) 821 2554-5846</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-gray-500">Date of Birth:</span>
-              <span className="text-gray-800">12-10-1990</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-gray-500">User Role:</span>
-              <span className="text-gray-800">Admin</span>
-            </div>
-          </div>
-        </div>
 
-        {/* Address Information */}
-        <div className="mt-8">
-          <h3 className="text-xl font-semibold text-gray-800">Address</h3>
-          <div className="flex justify-between mt-4">
-            <span className="text-gray-500">Country:</span>
-            <span className="text-gray-800">United Kingdom</span>
-          </div>
-          <div className="flex justify-between">
-            <span className="text-gray-500">City:</span>
-            <span className="text-gray-800">Leeds, East London</span>
-          </div>
-          <div className="flex justify-between">
-            <span className="text-gray-500">Postal Code:</span>
-            <span className="text-gray-800">ERT 1254</span>
-          </div>
-        </div>
-
-        {/* Edit Button */}
-        <div className="text-center mt-8">
-          <button className="btn btn-primary px-6 py-2 rounded-full">
+          <button className="flex items-center gap-2 text-sm text-orange-500 hover:underline">
+            <Pencil size={14} />
             Edit
           </button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div>
+            <p className="text-sm text-gray-400">First Name</p>
+            <p className="flex items-center gap-2 font-medium text-gray-800 mt-1">
+              <User size={14} /> Natashia
+            </p>
+          </div>
+
+          <div>
+            <p className="text-sm text-gray-400">Last Name</p>
+            <p className="flex items-center gap-2 font-medium text-gray-800 mt-1">
+              <User size={14} /> Khaleira
+            </p>
+          </div>
+
+          <div>
+            <p className="text-sm text-gray-400">Date of Birth</p>
+            <p className="flex items-center gap-2 font-medium text-gray-800 mt-1">
+              <Calendar size={14} /> 12-10-1990
+            </p>
+          </div>
+
+          <div>
+            <p className="text-sm text-gray-400">Email Address</p>
+            <p className="flex items-center gap-2 font-medium text-gray-800 mt-1">
+              <Mail size={14} /> info@binary-fusion.com
+            </p>
+          </div>
+
+          <div>
+            <p className="text-sm text-gray-400">Phone Number</p>
+            <p className="flex items-center gap-2 font-medium text-gray-800 mt-1">
+              <Phone size={14} /> (+62) 821 2554-5846
+            </p>
+          </div>
+
+          <div>
+            <p className="text-sm text-gray-400">User Role</p>
+            <p className="flex items-center gap-2 font-medium text-gray-800 mt-1">
+              <Shield size={14} /> Admin
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Address */}
+      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+        <div className="flex justify-between items-center mb-6">
+          <h3 className="text-lg font-semibold text-gray-800">Address</h3>
+
+          <button className="flex items-center gap-2 text-sm text-orange-500 hover:underline">
+            <Pencil size={14} />
+            Edit
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div>
+            <p className="text-sm text-gray-400">Country</p>
+            <p className="font-medium text-gray-800 mt-1">United Kingdom</p>
+          </div>
+
+          <div>
+            <p className="text-sm text-gray-400">City</p>
+            <p className="font-medium text-gray-800 mt-1">Leeds, East London</p>
+          </div>
+
+          <div>
+            <p className="text-sm text-gray-400">Postal Code</p>
+            <p className="font-medium text-gray-800 mt-1">ERT 1254</p>
+          </div>
         </div>
       </div>
     </div>
   );
-};
-
-export default Profile;
+}
